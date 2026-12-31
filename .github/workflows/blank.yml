@@ -30,7 +30,8 @@ jobs:
       - name: Build Capacitor Project
         run: |
           mkdir -p www
-          cp index.html www/
+          find . -maxdepth 3 -name "*.html" -not -path "./www/*" -exec cp {} www/index.html \;
+          
           npm init -y
           npm install @capacitor/core@latest @capacitor/cli@latest @capacitor/android@latest
           npx cap init "Nexora 52 v9" "com.nexora52.game" --web-dir www
